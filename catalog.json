@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "skills": [
     {
       "name": "longevity-science-video",
@@ -110,6 +110,46 @@
       "summary_zh": "模板对照、采集表、功能说明、程序范围与撰写师交接",
       "summary_en": "Agency templates, intake, function narratives, source provenance and drafter handoffs",
       "dependencies": "Python 3.10+ standard library for helpers; actual source, current requirements and Word/PDF tools for finished materials"
+    },
+    {
+      "name": "longevity-product-story-shorts",
+      "title_zh": "Longevity · 产品短剧",
+      "title_en": "Longevity · Product story shorts",
+      "entry_zh": "skills/longevity-product-story-shorts/SKILL.zh-CN.md",
+      "entry_en": "skills/longevity-product-story-shorts/SKILL.md",
+      "summary_zh": "让产品在剧情中发挥作用，核对台词节奏、人物接戏与有声分镜",
+      "summary_en": "Write a character-driven scene and time a voiced animatic",
+      "dependencies": "Writing needs no extra tools. Animatics use cleared images, voices and an editor."
+    },
+    {
+      "name": "longevity-reference-product-video",
+      "title_zh": "Longevity · 参考片转产品片",
+      "title_en": "Longevity · Reference-based product video",
+      "entry_zh": "skills/longevity-reference-product-video/SKILL.zh-CN.md",
+      "entry_en": "skills/longevity-reference-product-video/SKILL.md",
+      "summary_zh": "拆解参考片的运镜、布光和转场，核对产品结构、成片与封面",
+      "summary_en": "Plan camera moves, lighting and cuts around verified product geometry",
+      "dependencies": "Reference footage, product evidence and a media viewer. Production tools depend on the brief."
+    },
+    {
+      "name": "longevity-video-score",
+      "title_zh": "Longevity · 视频配乐",
+      "title_en": "Longevity · Video scoring",
+      "entry_zh": "skills/longevity-video-score/SKILL.zh-CN.md",
+      "entry_en": "skills/longevity-video-score/SKILL.md",
+      "summary_zh": "按动作安排音乐进出，给台词留空间，检查导出混音",
+      "summary_en": "Map cues to action, protect dialogue and check the exported mix",
+      "dependencies": "Audio monitoring, an editor and cleared music for a mix. FFmpeg and FFprobe are optional."
+    },
+    {
+      "name": "longevity-product-spec-sync",
+      "title_zh": "Longevity · 产品规格核对",
+      "title_en": "Longevity · Product specification checks",
+      "entry_zh": "skills/longevity-product-spec-sync/SKILL.zh-CN.md",
+      "entry_en": "skills/longevity-product-spec-sync/SKILL.md",
+      "summary_zh": "比对多个入口的配置、单位和确认状态，检查历史报价文件是否变化",
+      "summary_en": "Compare variants, units and approval states across exports and check saved quotes",
+      "dependencies": "Approved records and comparable exports. Optional offline CSV checker uses Python 3.9+ standard library."
     }
   ],
   "default_language": "en"

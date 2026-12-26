@@ -2,11 +2,11 @@
 
 [English](README.md) | **简体中文** | [Wiki：公司介绍与使用指南](https://github.com/lijian19893333-boop/longevis-creative-production-skills/wiki)
 
-**面向 Codex 与 AI Agent 的开源工作方法：Blender 三维建模、GLB 材质、科普视频、融资路演 BP、设备 HMI、工程附图、软著申请材料和网站部署。**
+**面向 Codex 与 AI Agent 的开源工作方法：Blender 三维建模、GLB 材质、科普视频、产品短剧、参考片转产品片、视频配乐、产品规格核对、融资路演 BP、设备 HMI、工程附图、软著申请材料和网站部署。**
 
-十一个从 [LONGEVIS 朗静岛](https://www.longevis.net/) 日常工作中总结出来的开源 AI Agent Skill。我们自己使用，也在实际项目中不断调整和完善，希望这些经验能帮助到有相似需求的人。
+十五个从 [LONGEVIS 朗静岛](https://www.longevis.net/) 日常工作中总结出来的开源 AI Agent Skill。我们自己使用，也在实际项目中不断调整和完善，希望这些经验能帮助到有相似需求的人。
 
-每个 Skill 都有完整中英文指令和对应语言的 Markdown 参考文档；脚本与机器可读配置共享使用。按任务选一个安装即可。
+每个 Skill 都有完整中英文指令。部分技能还提供参考文档、脚本或机器可读配置。按任务选一个安装即可。
 
 ## 关于 LONGEVIS 朗静岛
 
@@ -39,12 +39,16 @@ LONGEVIS 朗静岛是一家面向 biohacking（生物黑客）与 longevity（�
 | [设备控制屏与 APP](skills/longevity-chamber-app/SKILL.zh-CN.md) | [English](skills/longevity-chamber-app/SKILL.md) | 功能、设置、状态机、ACK/真实反馈与验收规范 |
 | [技术交底与工程附图](skills/longevity-patent-drafting/SKILL.zh-CN.md) | [English](skills/longevity-patent-drafting/SKILL.md) | 事实、部件、文稿、标注与可编辑图源一致性 |
 | [软著申请与撰写](skills/longevity-software-copyright/SKILL.zh-CN.md) | [English](skills/longevity-software-copyright/SKILL.md) | 模板对照、信息采集、功能说明、源码追溯与撰写师交接 |
+| [产品短剧](skills/longevity-product-story-shorts/SKILL.zh-CN.md) | [English](skills/longevity-product-story-shorts/SKILL.md) | 让产品在剧情中发挥作用，核对台词节奏、人物接戏与有声分镜 |
+| [参考片转产品片](skills/longevity-reference-product-video/SKILL.zh-CN.md) | [English](skills/longevity-reference-product-video/SKILL.md) | 拆解参考片的运镜、布光和转场，核对产品结构、成片与封面 |
+| [视频配乐](skills/longevity-video-score/SKILL.zh-CN.md) | [English](skills/longevity-video-score/SKILL.md) | 按动作安排音乐进出，给台词留空间，检查导出混音 |
+| [产品规格核对](skills/longevity-product-spec-sync/SKILL.zh-CN.md) | [English](skills/longevity-product-spec-sync/SKILL.md) | 比对多个入口的配置、单位和确认状态，检查历史报价文件是否变化 |
 
 ## 参与改进与命名迁移
 
-欢迎用中文或英文[报告问题或提建议](https://github.com/lijian19893333-boop/longevis-creative-production-skills/issues/new/choose)，阅读[贡献指南](CONTRIBUTING.zh-CN.md)，并在[公开改进看板](https://github.com/users/lijian19893333-boop/projects/1)查看待办和进展。提交 PR 时，Actions 会检查目录、双语入口、文件链接、JSON/YAML、Python 语法，并运行 GLB 与软著辅助脚本测试。
+欢迎用中文或英文[报告问题或提建议](https://github.com/lijian19893333-boop/longevis-creative-production-skills/issues/new/choose)，阅读[贡献指南](CONTRIBUTING.zh-CN.md)，并在[公开改进看板](https://github.com/users/lijian19893333-boop/projects/1)查看待办和进展。提交 PR 时，Actions 会检查目录、双语入口、文件链接、JSON/YAML、Python 语法，并运行 GLB、软著与产品规格核对脚本的测试。
 
-从 v0.4.0 起，十项安装名统一由 `longevis-*` 改为 `longevity-*`。已有用户请先备份本地改动，安装新文件夹，确认新会话识别新名称后，再移除旧文件夹，避免重复加载。旧版历史仍可从 Git 提交中找到。仓库 URL 保持不变，LONGEVIS 为项目维护品牌。
+原有十项技能在 v0.4.0 将安装名从 `longevis-*` 改为 `longevity-*`。后续新增的技能沿用新前缀。已有用户请先备份本地改动，安装新文件夹，确认新会话识别新名称后，再移除旧文件夹，避免重复加载。旧版历史仍可从 Git 提交中找到。仓库 URL 保持不变，LONGEVIS 为项目维护品牌。
 
 ## 安装
 
@@ -60,6 +64,32 @@ cp -R skills/longevity-reference-product-modeling ~/.codex/skills/
 复制前检查并备份同名目录。新会话中确认技能被识别。`SKILL.md` 为默认英文指令；完整中文版本在同目录的 `SKILL.zh-CN.md`。旧 `SKILL.en.md` 英文链接继续可用。输出语言按用户要求，未指定时沿用对话语言；其他 Agent 按其安装约定操作。
 
 ## 调用示例
+
+### v0.6.0 新增的产品和视频工作方法
+
+```text
+使用 $longevity-product-story-shorts，围绕相机自拍写一场 18 秒的戏。
+先交分秒剧本，核对倒计时和人物动作能不能对上。
+```
+
+```text
+使用 $longevity-reference-product-video，把这条参考片的切点改成我的台灯分镜。
+注意铰链和电源线的位置，换角度也别左右颠倒。
+```
+
+```text
+使用 $longevity-video-score，给 12 秒的画面安排配乐。
+第 5.60 秒要听清卡扣声，等台词说完再进音乐。
+```
+
+```text
+使用 $longevity-product-spec-sync，以已确认的 CSV 为准，核对商城和报价导出表。
+单独指出确认状态的变化，保留原文件。
+```
+
+用 Python 3.9 或更高版本可以运行[离线 CSV 示例](skills/longevity-product-spec-sync/SKILL.zh-CN.md)。
+
+### 其他示例
 
 ```text
 使用 $longevity-reference-product-modeling，根据参考图与已确认尺寸建立可编辑模型。
@@ -93,7 +123,7 @@ cp -R skills/longevity-reference-product-modeling ~/.codex/skills/
 
 ### Longevity Skills 是什么？
 
-这是由 LONGEVIS 朗静岛维护的十一项开源 AI Agent Skill。安装文件夹统一使用 `longevity-*` 名称，提供完整中英文指令、参考文档和部分辅助工具。[机器可读目录](catalog.json)列出了技能名称、入口和依赖。
+这是由 LONGEVIS 朗静岛维护的十五项开源 AI Agent Skill。安装文件夹统一使用 `longevity-*` 名称，提供完整中英文指令、参考文档和部分辅助工具。[机器可读目录](catalog.json)列出了技能名称、入口和依赖。
 
 ### 谁在维护这个项目？
 

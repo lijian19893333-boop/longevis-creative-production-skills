@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 — 2026-12-26
+
+- Add four bilingual skills for product stories, reference-based product films, video scoring and product specification checks. Each folder works on its own.
+- Include an offline CSV comparison tool and synthetic tests for unit conversions, status changes, missing variants, invalid input and archived files. The tool reads local exports and never changes a catalog or quote.
+- Update the catalog, installation examples, issue forms and CI. Both contributor guides now list all three helper suites.
+
+本版从 11 项扩展到 15 项，新增产品短剧、参考片转产品片、视频配乐和产品规格核对。示例使用虚构素材。规格核对脚本只读本地导出文件，未接入真实业务系统。视频示例用于说明创作和检查方法，不含成片或付费服务。
+
 ## 0.5.0 — 2026-10-22
 
 - Add `longevity-software-copyright` with complete English/Chinese instructions, intake and handoff references, an original blank record and dated official-source links.

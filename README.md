@@ -2,11 +2,11 @@
 
 **English** | [简体中文](README.zh-CN.md) | [Wiki: about us & getting started](https://github.com/lijian19893333-boop/longevis-creative-production-skills/wiki)
 
-**Open-source Codex and AI agent workflows for Blender 3D modeling, GLB materials, science videos, investor pitch decks, HMI specifications, engineering figures, software copyright materials and website deployment.**
+**Open-source Codex and AI agent workflows for Blender 3D modeling, GLB materials, science videos, product films, video scoring, product specification checks, investor pitch decks, HMI specifications, engineering figures, software copyright materials and website deployment.**
 
-Eleven open-source AI agent skills distilled from the everyday work of [LONGEVIS](https://www.longevis.net/), a biohacking and longevity hardware solutions company. We use and refine these workflows in our own projects, and share them in the hope that they can help others with similar work.
+Fifteen open-source AI agent skills distilled from the everyday work of [LONGEVIS](https://www.longevis.net/), a biohacking and longevity hardware solutions company. We use and refine these workflows in our own projects, and share them in the hope that they can help others with similar work.
 
-Every skill has complete English and Chinese instructions and corresponding Markdown references. Executable helpers and machine-readable configurations are shared. Install only the skill needed for your task.
+Every skill includes complete English and Chinese instructions. Some also include references, executable helpers or machine-readable configurations. Install only the skill needed for your task.
 
 ## About LONGEVIS
 
@@ -39,12 +39,16 @@ These skills reflect what we have learned so far. We hope they help other builde
 | [Equipment control apps](skills/longevity-chamber-app/SKILL.md) | [中文](skills/longevity-chamber-app/SKILL.zh-CN.md) | Features, settings, state machines, ACK/physical feedback and acceptance specs |
 | [Technical disclosures and engineering figures](skills/longevity-patent-drafting/SKILL.md) | [中文](skills/longevity-patent-drafting/SKILL.zh-CN.md) | Facts, components, drafts, annotation and editable figure-source consistency |
 | [Software copyright applications and drafting](skills/longevity-software-copyright/SKILL.md) | [中文](skills/longevity-software-copyright/SKILL.zh-CN.md) | Agency templates, intake, function narratives, source provenance and drafter handoffs |
+| [Product story shorts](skills/longevity-product-story-shorts/SKILL.md) | [中文](skills/longevity-product-story-shorts/SKILL.zh-CN.md) | Write a character-driven scene and time a voiced animatic |
+| [Reference-based product video](skills/longevity-reference-product-video/SKILL.md) | [中文](skills/longevity-reference-product-video/SKILL.zh-CN.md) | Plan camera moves, lighting and cuts around verified product geometry |
+| [Video scoring](skills/longevity-video-score/SKILL.md) | [中文](skills/longevity-video-score/SKILL.zh-CN.md) | Map cues to action, protect dialogue and check the exported mix |
+| [Product specification checks](skills/longevity-product-spec-sync/SKILL.md) | [中文](skills/longevity-product-spec-sync/SKILL.zh-CN.md) | Compare variants, units and approval states across exports and check saved quotes |
 
 ## Contribute and migrate
 
-English and Chinese contributions are welcome. [Report an issue or suggest an improvement](https://github.com/lijian19893333-boop/longevis-creative-production-skills/issues/new/choose), read the [contribution guide](CONTRIBUTING.md), and follow the [public roadmap](https://github.com/users/lijian19893333-boop/projects/1). Pull requests run catalog, bilingual entrypoint, local-link, JSON/YAML and Python syntax checks, plus the GLB and software-copyright helper tests.
+English and Chinese contributions are welcome. [Report an issue or suggest an improvement](https://github.com/lijian19893333-boop/longevis-creative-production-skills/issues/new/choose), read the [contribution guide](CONTRIBUTING.md), and follow the [public roadmap](https://github.com/users/lijian19893333-boop/projects/1). Pull requests run catalog, bilingual entrypoint, local-link, JSON/YAML and Python syntax checks, plus helper tests for GLB files, software copyright materials and product specifications.
 
-Since v0.4.0, all ten installation names use `longevity-*` in place of `longevis-*`. Back up local edits, install the new folder, confirm the new name in a fresh session, then remove the old folder to avoid duplicate loading. Previous versions remain in Git history. The repository URL is unchanged; LONGEVIS is the maintaining brand.
+The original ten folders moved from `longevis-*` to `longevity-*` in v0.4.0. New skills use `longevity-*` too. Back up local edits, install the new folder, confirm the new name in a fresh session, then remove the old folder to avoid duplicate loading. Previous versions remain in Git history. The repository URL is unchanged; LONGEVIS is the maintaining brand.
 
 ## Install
 
@@ -60,6 +64,32 @@ cp -R skills/longevity-reference-product-modeling ~/.codex/skills/
 Check for and back up an existing folder before copying. Confirm recognition in a new session. `SKILL.md` is the default English instruction file. Full Chinese instructions are in `SKILL.zh-CN.md` in the same folder. Existing `SKILL.en.md` links remain available. Follow the user’s requested output language, or their conversation language when unspecified. Follow the corresponding installation conventions in other agents.
 
 ## Example prompts
+
+### Product and video workflows added in v0.6.0
+
+```text
+Use $longevity-product-story-shorts to write an 18-second scene about a
+self-timer. Stop at a timed script and check that the countdown works.
+```
+
+```text
+Use $longevity-reference-product-video to turn these reference cuts into
+a shot list for my desk lamp. Keep the hinge and cable on the correct sides.
+```
+
+```text
+Use $longevity-video-score to plan a 12-second cue. Leave the click at
+5.60 s audible and wait for the line to end before the music returns.
+```
+
+```text
+Use $longevity-product-spec-sync to compare the approved CSV with the
+store and quote exports. Flag changes in status. Leave the files untouched.
+```
+
+Try the [offline CSV example](skills/longevity-product-spec-sync/SKILL.md#optional-read-only-csv-check) with Python 3.9 or later.
+
+### More examples
 
 ```text
 Use $longevity-reference-product-modeling.
@@ -99,6 +129,10 @@ Prepare editable materials, verify source scope and list remaining gaps per soft
 | `longevity-chamber-app` | Current project evidence; no controller implementation or production protocol bundled |
 | `longevity-patent-drafting` | Current evidence, appropriate CAD/3D/document tools; no private inventions bundled |
 | `longevity-software-copyright` | Python 3.10+ standard library for helpers; actual source, current requirements and Word/PDF tools for finished materials |
+| `longevity-product-story-shorts` | Writing needs no extra tools. Animatics use cleared images, voices and an editor. |
+| `longevity-reference-product-video` | Reference footage, product evidence and a media viewer. Production tools depend on the brief. |
+| `longevity-video-score` | Audio monitoring, an editor and cleared music for a mix. FFmpeg and FFprobe are optional. |
+| `longevity-product-spec-sync` | Approved records and comparable exports. Optional offline CSV checker uses Python 3.9+ standard library. |
 
 Each skill describes its actual inputs, outputs and limits. These are workflows and selected helpers, not a complete production application or an installation guarantee. No paid accounts or model services are included.
 
@@ -112,7 +146,7 @@ Validation covers structure, links, private-data patterns, bilingual content, se
 
 ### What are Longevity Skills?
 
-Longevity Skills is a collection of eleven open-source AI agent skills maintained by LONGEVIS. Each installable folder uses a `longevity-*` name and contains English and Chinese workflow instructions, references and selected helpers. The [skill catalog](catalog.json) lists the names, entrypoints and dependencies.
+Longevity Skills is a collection of fifteen open-source AI agent skills maintained by LONGEVIS. Each installable folder uses a `longevity-*` name and contains English and Chinese workflow instructions, references and selected helpers. The [skill catalog](catalog.json) lists the names, entrypoints and dependencies.
 
 ### Who is behind this repository?
 
