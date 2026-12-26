@@ -24,6 +24,10 @@ body:
     - longevity-chamber-app
     - longevity-patent-drafting
     - longevity-software-copyright
+    - longevity-product-story-shorts
+    - longevity-reference-product-video
+    - longevity-video-score
+    - longevity-product-spec-sync
     - Repository / installation / 仓库或安装
     - Other / 其他
   validations:

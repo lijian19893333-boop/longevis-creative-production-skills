@@ -1,0 +1,4 @@
+interface:
+  display_name: "Longevity · Video scoring"
+  short_description: "Time music to picture and keep dialogue clear in the mix"
+  default_prompt: "Use $longevity-video-score to map the musical cues in my reference to this edit and leave room for the dialogue."

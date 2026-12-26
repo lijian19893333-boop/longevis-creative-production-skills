@@ -1,0 +1,4 @@
+interface:
+  display_name: "Longevity · Product specification checks"
+  short_description: "Compare current catalog exports and preserve archived quotes"
+  default_prompt: "Use $longevity-product-spec-sync to check these catalog and quote exports against the approved table and report differences without editing them."

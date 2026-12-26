@@ -1,0 +1,4 @@
+interface:
+  display_name: "Longevity · Reference-based product video"
+  short_description: "Translate camera moves and verify products across cuts"
+  default_prompt: "Use $longevity-reference-product-video to turn this reference clip and my product views into a timed shot plan in my language."

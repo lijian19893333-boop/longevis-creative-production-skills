@@ -35,3 +35,5 @@ jobs:
         run: python skills/longevity-product-appearance-calibration/scripts/test_apply_glb_recipe.py
       - name: Run software copyright helper tests
         run: python skills/longevity-software-copyright/scripts/test_helpers.py
+      - name: Run product specification comparison tests
+        run: python skills/longevity-product-spec-sync/scripts/test_compare_specs.py

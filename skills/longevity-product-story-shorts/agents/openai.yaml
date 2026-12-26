@@ -1,0 +1,4 @@
+interface:
+  display_name: "Longevity · Product story shorts"
+  short_description: "Write original product shorts and time voiced animatics"
+  default_prompt: "Use $longevity-product-story-shorts to draft a short scene in my language with a product, a character choice and timed dialogue."

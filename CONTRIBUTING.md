@@ -20,6 +20,8 @@ Search existing issues first, then [choose a feedback form](https://github.com/l
 python -m pip install PyYAML==6.0.2
 python .github/scripts/check_repository.py
 python skills/longevity-product-appearance-calibration/scripts/test_apply_glb_recipe.py
+python skills/longevity-software-copyright/scripts/test_helpers.py
+python skills/longevity-product-spec-sync/scripts/test_compare_specs.py
 ```
 
 GitHub Actions runs the same checks for pull requests and main-branch pushes. It checks package structure and helper behavior; actual rendering, production deployment, hardware integration and filing still need project-specific validation. State clearly which of those checks you performed.
