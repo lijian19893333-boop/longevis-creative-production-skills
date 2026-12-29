@@ -37,3 +37,6 @@ jobs:
         run: python skills/longevity-software-copyright/scripts/test_helpers.py
       - name: Run product specification comparison tests
         run: python skills/longevity-product-spec-sync/scripts/test_compare_specs.py
+      - name: Run PPTX image reuse tests
+        if: ${{ !cancelled() }}
+        run: python skills/longevity-roadshow-bp/scripts/test_audit_pptx.py -v
