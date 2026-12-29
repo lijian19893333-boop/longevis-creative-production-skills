@@ -77,3 +77,32 @@
 它也报告图片引用缺失、原生表格/图表数量、图表所在页和嵌入工作簿数量。返回码0表示这些检查未发现问题；返回码2表示图片复用或缺失，需要人工处理。
 
 它无法理解图片主题、动作是否正确、产品是否一致、裁切/调色后的近似复用、图片中文字或版面美感。因此整套总览和原尺寸逐页视觉检查仍是必要步骤。
+
+### 复现图片复用检查
+
+从仓库根目录开始，在同一个终端逐条执行以下命令。[自动化测试](../scripts/test_audit_pptx.py)使用临时文件。需要手动检查时，可用 `--write-fixtures` 将四份双页样例保存在**尚不存在**的目录中。样例采用最小 OOXML 结构和原创的 4 × 4 PNG 图案，均沿用仓库的 [MIT 许可](../../../LICENSE)。测试范围仅限图片审计，未覆盖演示文稿渲染效果。
+
+```sh
+cd skills/longevity-roadshow-bp/scripts
+python test_audit_pptx.py
+python test_audit_pptx.py --write-fixtures work/audit
+python audit_pptx.py work/audit/unique.pptx
+python audit_pptx.py work/audit/reused.pptx
+python audit_pptx.py work/audit/logo.pptx
+python audit_pptx.py work/audit/logo.pptx --allow-reuse-media ppt/media/logo.png
+python audit_pptx.py work/audit/mixed.pptx --allow-reuse-media ppt/media/logo.png
+```
+
+每份报告都应包含 `slide_count: 2` 和 `broken_image_references: []`。表中需要复核的场景预期退出码为 2。非空的 `reused_images` 均只有一组，页码为 `slides: [1, 2]`。表中省略了 `media_parts` 的路径前缀 `ppt/media/`。
+
+| 输入 | `status` | 退出码 | `unique_content_images` | 复用的媒体文件 |
+|---|---|---:|---:|---|
+| `unique.pptx` | `pass` | 0 | 2 | `[]` |
+| `reused.pptx` | `needs_review` | 2 | 1 | `copy.png`, `one.png` |
+| `logo.pptx` | `needs_review` | 2 | 3 | `logo.png` |
+| `logo.pptx` + 放行标志 | `pass` | 0 | 2 | `[]` |
+| `mixed.pptx` + 放行标志 | `needs_review` | 2 | 1 | `copy.png`, `one.png` |
+
+`unique` 的两页正文图案不同。`reused` 中的 `copy.png` 和 `one.png` 字节相同。脚本比较文件字节，因此重新编码后即使像素看起来相同，也可能漏报。若只在幻灯片中裁切，嵌入的图片字节未变，仍会报告复用。
+
+`logo` 在正文图不同的两页上加入了相同的装饰标志。只放行核实过的标志文件完整路径。两次引用仍保留在 `image_uses`，并标记为 `allowed_reuse: true`。`mixed` 表明同样的放行操作不会掩盖重复的正文图。
