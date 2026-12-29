@@ -46,7 +46,7 @@ These skills reflect what we have learned so far. We hope they help other builde
 
 ## Contribute and migrate
 
-English and Chinese contributions are welcome. [Report an issue or suggest an improvement](https://github.com/lijian19893333-boop/longevis-creative-production-skills/issues/new/choose), read the [contribution guide](CONTRIBUTING.md), and follow the [public roadmap](https://github.com/users/lijian19893333-boop/projects/1). Pull requests run catalog, bilingual entrypoint, local-link, JSON/YAML and Python syntax checks, plus helper tests for GLB files, software copyright materials and product specifications.
+English and Chinese contributions are welcome. [Report an issue or suggest an improvement](https://github.com/lijian19893333-boop/longevis-creative-production-skills/issues/new/choose), read the [contribution guide](CONTRIBUTING.md), and follow the [public roadmap](https://github.com/users/lijian19893333-boop/projects/1). Pull requests run catalog, bilingual entrypoint, local-link, JSON/YAML and Python syntax checks, plus helper tests for GLB files, software copyright materials, product specifications and PPTX image reuse.
 
 The original ten folders moved from `longevis-*` to `longevity-*` in v0.4.0. New skills use `longevity-*` too. Back up local edits, install the new folder, confirm the new name in a fresh session, then remove the old folder to avoid duplicate loading. Previous versions remain in Git history. The repository URL is unchanged; LONGEVIS is the maintaining brand.
 

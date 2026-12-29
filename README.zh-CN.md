@@ -46,7 +46,7 @@ LONGEVIS 朗静岛是一家面向 biohacking（生物黑客）与 longevity（�
 
 ## 参与改进与命名迁移
 
-欢迎用中文或英文[报告问题或提建议](https://github.com/lijian19893333-boop/longevis-creative-production-skills/issues/new/choose)，阅读[贡献指南](CONTRIBUTING.zh-CN.md)，并在[公开改进看板](https://github.com/users/lijian19893333-boop/projects/1)查看待办和进展。提交 PR 时，Actions 会检查目录、双语入口、文件链接、JSON/YAML、Python 语法，并运行 GLB、软著与产品规格核对脚本的测试。
+欢迎用中文或英文[报告问题或提建议](https://github.com/lijian19893333-boop/longevis-creative-production-skills/issues/new/choose)，阅读[贡献指南](CONTRIBUTING.zh-CN.md)，并在[公开改进看板](https://github.com/users/lijian19893333-boop/projects/1)查看待办和进展。提交 PR 时，Actions 会检查目录、双语入口、文件链接、JSON/YAML、Python 语法，并运行 GLB、软著、产品规格核对和 PPTX 图片复用测试。
 
 原有十项技能在 v0.4.0 将安装名从 `longevis-*` 改为 `longevity-*`。后续新增的技能沿用新前缀。已有用户请先备份本地改动，安装新文件夹，确认新会话识别新名称后，再移除旧文件夹，避免重复加载。旧版历史仍可从 Git 提交中找到。仓库 URL 保持不变，LONGEVIS 为项目维护品牌。
 
