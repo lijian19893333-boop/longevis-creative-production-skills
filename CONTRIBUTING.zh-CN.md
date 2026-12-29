@@ -22,6 +22,7 @@ python .github/scripts/check_repository.py
 python skills/longevity-product-appearance-calibration/scripts/test_apply_glb_recipe.py
 python skills/longevity-software-copyright/scripts/test_helpers.py
 python skills/longevity-product-spec-sync/scripts/test_compare_specs.py
+python skills/longevity-roadshow-bp/scripts/test_audit_pptx.py -v
 ```
 
 GitHub Actions 会在 PR 和 main 分支提交时运行相同检查。这些检查覆盖包结构和部分辅助脚本行为；实际渲染、生产部署、硬件联调和正式申请仍需具体项目验证。请说明实际完成了哪些检查。
