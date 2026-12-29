@@ -77,3 +77,32 @@ Follow the current presentation skill. Discover tool versions and runtime paths 
 It also reports missing image references, native table/chart counts, slides containing charts, and embedded workbook counts. Exit code 0 means these checks found no issue; exit code 2 indicates reused/missing images requiring human handling.
 
 It cannot judge image themes, correct motion, product consistency, approximate reuse after cropping/grading, text within images, or layout aesthetics. A full contact sheet and visual inspection of every slide at its intended size remain required.
+
+### Reproduce the image reuse checks
+
+Start at the repository root and run these commands one at a time in the same shell. The [tests](../scripts/test_audit_pptx.py) use temporary files. The optional `--write-fixtures` command saves four two-slide examples in a **new** directory for manual inspection. The [MIT License](../../../LICENSE) covers these minimal OOXML packages and their original 4 × 4 PNG patterns. The tests cover the audit only. Rendering is outside their scope.
+
+```sh
+cd skills/longevity-roadshow-bp/scripts
+python test_audit_pptx.py
+python test_audit_pptx.py --write-fixtures work/audit
+python audit_pptx.py work/audit/unique.pptx
+python audit_pptx.py work/audit/reused.pptx
+python audit_pptx.py work/audit/logo.pptx
+python audit_pptx.py work/audit/logo.pptx --allow-reuse-media ppt/media/logo.png
+python audit_pptx.py work/audit/mixed.pptx --allow-reuse-media ppt/media/logo.png
+```
+
+Each report has `slide_count: 2` and `broken_image_references: []`. Exit 2 is expected for the review cases below. Each nonempty `reused_images` contains one group with `slides: [1, 2]`. The table omits the `ppt/media/` prefix from `media_parts`.
+
+| Input | `status` | Exit | `unique_content_images` | Reused parts |
+|---|---|---:|---:|---|
+| `unique.pptx` | `pass` | 0 | 2 | `[]` |
+| `reused.pptx` | `needs_review` | 2 | 1 | `copy.png`, `one.png` |
+| `logo.pptx` | `needs_review` | 2 | 3 | `logo.png` |
+| `logo.pptx` + logo allowed | `pass` | 0 | 2 | `[]` |
+| `mixed.pptx` + logo allowed | `needs_review` | 2 | 1 | `copy.png`, `one.png` |
+
+`unique` uses a different pattern on each slide. In `reused`, `copy.png` has the same bytes as `one.png`. The audit compares stored bytes, so re-encoding can hide a match even when pixels look identical. A slide-level crop can still match if the embedded bytes stay unchanged.
+
+`logo` adds the same decorative mark to both unique slides. Allow only its verified package path. Both uses remain in `image_uses` with `allowed_reuse: true`. In `mixed`, the same exception leaves the duplicated content visible.
